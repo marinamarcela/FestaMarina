@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3a0818">
+  <title>Marina • 15 anos</title>
+
+  <!-- Prévia visual ao compartilhar o link no WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marina • 15 anos">
+  <meta property="og:description" content="Sexta-feira, 12 de março de 2027, às 21h • Casa Bertolazzi. Toque para abrir o convite!">
+  <meta property="og:url" content="https://adrianocprado.github.io/convite-marina-15anos/">
+  <meta property="og:image" content="https://adrianocprado.github.io/convite-marina-15anos/miniatura.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://adrianocprado.github.io/convite-marina-15anos/miniatura.jpg">
+
+  <style>
+    :root{
+      --deep:#24040e;
+      --wine:#6b102d;
+      --crimson:#a31d47;
+      --pink:#e85d88;
+      --petal-top:#f9c5ce;
+      --petal-mid:#f29cb0;
+      --petal-bot:#e47a96;
+      --silver-light:#f7f5f8;
+      --silver-mid:#c9c2cc;
+      --silver-dark:#7e7382;
+      --ink:#420a1c;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      background:
+        radial-gradient(circle at 20% 15%, #5c1029 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, #4d0b20 0%, transparent 45%),
+        linear-gradient(180deg, #1b030a 0%, #2f0613 50%, #190209 100%);
+      color:var(--ink);
+      font-family:Georgia, "Times New Roman", serif;
+    }
+    button{font:inherit;cursor:pointer}
+
+    .screen{
+      min-height:100svh;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px 12px;
+      position:relative;
+    }
+    .screen.active{display:flex}
+
+    .panel{
+      width:min(100%,520px);
+      min-height:min(840px,calc(100svh - 28px));
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:62px 32px 58px;
+      border-radius:18px;
+      background:
+        radial-gradient(ellipse at 50% 42%, #ffdbe2 0%, #f5a6b8 56%, #dc6b89 92%, #b03a5b 100%);
+      border:3px solid #d8d0dc;
+      box-shadow:
+        0 0 0 4px #4a0a1e,
+        0 0 0 6px #b8aebc,
+        0 22px 65px rgba(0,0,0,.78),
+        inset 0 0 45px rgba(130, 18, 52, .45);
+      overflow:hidden;
+    }
+
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border:2px solid rgba(248, 244, 250, .85);
+      outline:1px solid rgba(115, 96, 118, .65);
+      outline-offset:-5px;
+      border-radius:10px;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .panel::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255,220,230,.85) 0 2px, transparent 4px),
+        radial-gradient(circle at 88% 18%, rgba(255,220,230,.85) 0 2px, transparent 4px),
+        radial-gradient(circle at 15% 78%, rgba(255,220,230,.8) 0 2px, transparent 4px),
+        radial-gradient(circle at 86% 82%, rgba(255,220,230,.8) 0 2px, transparent 4px),
+        radial-gradient(circle at 50% 8%, rgba(255,235,240,.9) 0 2.5px, transparent 5px);
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .panel > *{position:relative;z-index:2}
+
+    .crest-top,.crest-bot{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      width:210px;
+      height:34px;
+      pointer-events:none;
+      z-index:2;
+    }
+    .crest-top{top:6px}
+    .crest-bot{bottom:6px;transform:translateX(-50%) rotate(180deg)}
+
+    .lantern{
+      position:absolute;
+      top:12px;
+      width:34px;
+      height:54px;
+      pointer-events:none;
+      z-index:2;
+      filter:drop-shadow(0 0 8px rgba(255, 190, 205, .9));
+    }
+    .lantern.left{left:14px}
+    .lantern.right{right:14px}
+
+    .corner-art{
+      position:absolute;
+      width:130px;
+      height:130px;
+      pointer-events:none;
+      z-index:1;
+    }
+    .c-tl{top:0;left:0}
+    .c-tr{top:0;right:0;transform:scaleX(-1)}
+    .c-bl{bottom:0;left:0;transform:scaleY(-1)}
+    .c-br{bottom:0;right:0;transform:scale(-1,-1)}
+
+    .heart-divider{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      margin:10px auto;
+      width:220px;
+      color:#fff5f7;
+      text-shadow:0 1px 4px rgba(122, 18, 49, .55);
+    }
+    .heart-divider span.line{
+      flex:1;
+      height:1.5px;
+      background:linear-gradient(90deg, transparent, #fff6f8, #fff6f8);
+    }
+    .heart-divider span.line.r{
+      background:linear-gradient(90deg, #fff6f8, #fff6f8, transparent);
+    }
+    .heart-divider span.dots{
+      letter-spacing:2px;
+      font-size:12px;
+      opacity:.9;
+    }
+    .heart-divider span.heart{
+      font-size:17px;
+      line-height:1;
+    }
+
+    .script{
+      font-family:"Brush Script MT","Segoe Script",cursive;
+      font-size:clamp(60px,15vw,94px);
+      font-weight:400;
+      color:#7c0e32;
+      line-height:1.02;
+      margin:6px 0;
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.85),
+        0 4px 14px rgba(138, 22, 58, .25);
+    }
+    .subtitle{
+      font-size:clamp(20px,5vw,26px);
+      line-height:1.38;
+      color:#5e0d28;
+      margin:10px 0;
+      font-weight:bold;
+    }
+    .smallcaps{
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:bold;
+      color:#6e1431;
+    }
+    .date{
+      font-size:clamp(24px,6vw,32px);
+      font-weight:bold;
+      color:#580922;
+      margin:12px 0 4px;
+      text-shadow:0 1px 0 rgba(255,255,255,.65);
+    }
+    .time{
+      font-size:18px;
+      font-weight:bold;
+      letter-spacing:2.5px;
+      color:#6e1431;
+    }
+
+    .btn{
+      border:1.5px solid #f2ecf5;
+      background:linear-gradient(135deg, #690d2b 0%, #a81e4b 52%, #751031 100%);
+      color:#fff7f9;
+      padding:14px 26px;
+      border-radius:999px;
+      letter-spacing:1px;
+      font-weight:bold;
+      box-shadow:
+        0 6px 18px rgba(72, 7, 28, .42),
+        inset 0 1px 0 rgba(255,255,255,.45);
+      margin:12px 5px;
+      min-width:175px;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn.light{
+      background:linear-gradient(180deg, #fff8fa, #f6d5de);
+      color:#690d2b;
+      border-color:#b8aebc;
+    }
+
+    .hint{
+      font-size:13px;
+      color:#5e1029;
+      margin-top:10px;
+      font-weight:bold;
+    }
+    .footer-note{
+      font-style:italic;
+      line-height:1.5;
+      max-width:340px;
+      color:#4c0b20;
+      font-size:15.5px;
+    }
+    .back{
+      position:absolute;
+      top:24px;
+      left:22px;
+      border:1px solid #d5cdd9;
+      background:rgba(255, 245, 248, .88);
+      color:#690d2b;
+      border-radius:999px;
+      padding:8px 14px;
+      font-size:13px;
+      font-weight:bold;
+      z-index:4;
+      box-shadow:0 3px 10px rgba(72,7,28,.2);
+    }
+
+    /* Botão discreto para controlar a música de fundo */
+    .music-toggle{
+      position:fixed;
+      top:16px;
+      right:16px;
+      border:1px solid #e5dce8;
+      background:rgba(105, 13, 43, .9);
+      color:#fff7f9;
+      border-radius:999px;
+      padding:8px 13px;
+      font-size:12px;
+      font-weight:bold;
+      z-index:15;
+      display:none;
+      box-shadow:0 4px 14px rgba(0,0,0,.35);
+    }
+    .music-toggle.visible{display:inline-flex;align-items:center;gap:5px}
+
+    .video-wrap{
+      width:min(100%,520px);
+      height:min(88svh,900px);
+      position:relative;
+      background:#120308;
+      border-radius:16px;
+      box-shadow:0 18px 70px rgba(0,0,0,.85);
+      border:2px solid #d8d0dc;
+      overflow:hidden;
+    }
+    video{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      background:#120308;
+    }
+    .video-actions{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:14px;
+      display:flex;
+      justify-content:center;
+      gap:8px;
+    }
+    .video-actions .btn{
+      min-width:120px;
+      padding:10px 14px;
+      margin:0;
+    }
+
+    .countdown{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin:18px 0;
+    }
+    .unit{
+      background:linear-gradient(180deg, rgba(255,248,250,.92), rgba(248,214,224,.92));
+      border:1.5px solid #e7e0eb;
+      border-radius:12px;
+      padding:12px 9px;
+      min-width:68px;
+      box-shadow:0 4px 12px rgba(92, 12, 38, .22);
+    }
+    .unit strong{
+      display:block;
+      font-size:25px;
+      color:#6e0f2e;
+    }
+    .unit span{
+      font-size:10px;
+      font-weight:bold;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:#7a1c3b;
+    }
+    .address{
+      font-size:16px;
+      line-height:1.5;
+      margin:12px 0;
+      color:#480a1e;
+    }
+
+    .tiles{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      width:100%;
+      max-width:390px;
+      margin:18px auto;
+    }
+    .tile{
+      position:relative;
+      border:1.5px solid #f0eaf3;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.75), transparent 55%),
+        linear-gradient(160deg, rgba(255,244,247,.92) 0%, rgba(244,193,207,.92) 100%);
+      border-radius:16px;
+      padding:16px 10px;
+      color:#5e0d28;
+      min-height:122px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      box-shadow:
+        0 6px 18px rgba(84, 10, 34, .25),
+        inset 0 0 0 1px rgba(173, 72, 103, .28);
+      transition:transform .15s ease;
+    }
+    .tile:active{transform:scale(.98)}
+    .ico-badge{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, #751031, #b82957);
+      color:#fff7f9;
+      border:1.5px solid #f4eef7;
+      font-size:21px;
+      box-shadow:0 3px 8px rgba(84,10,34,.3);
+    }
+    .tile span:last-child{
+      font-size:14px;
+      font-weight:bold;
+      line-height:1.25;
+    }
+
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(20, 2, 8, .82);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:20;
+    }
+    .modal-backdrop.open{display:flex}
+    .modal-card{
+      width:min(100%,450px);
+      max-height:86svh;
+      overflow:auto;
+      border-radius:18px;
+      border:2.5px solid #e4dce8;
+      padding:26px 22px;
+      text-align:left;
+      color:var(--ink);
+      background:radial-gradient(ellipse at top, #ffe4ea 0%, #f5b3c3 65%, #e3829d 100%);
+      box-shadow:
+        0 0 0 4px #4a0a1e,
+        0 20px 60px rgba(0,0,0,.85);
+    }
+    .modal-card h3{
+      margin:0 0 8px;
+      text-align:center;
+      font-size:25px;
+      color:#690d2b;
+    }
+    .modal-card p{
+      margin:10px 0;
+      line-height:1.52;
+      font-size:15px;
+    }
+    .rule-item{
+      background:rgba(255, 248, 250, .72);
+      border-left:3.5px solid #8f163d;
+      padding:9px 12px;
+      border-radius:0 10px 10px 0;
+      margin:9px 0;
+    }
+    .pix-box{
+      margin:14px 0;
+      padding:13px 14px;
+      border-radius:12px;
+      background:rgba(255, 248, 250, .86);
+      border:1.5px dashed #8f163d;
+      text-align:center;
+    }
+    .pix-key{
+      display:block;
+      font-size:19px;
+      font-weight:bold;
+      color:#690d2b;
+      margin:6px 0 10px;
+      letter-spacing:1.2px;
+    }
+    .modal-actions{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .modal-actions .btn{
+      margin:0;
+      min-width:130px;
+      padding:11px 18px;
+    }
+
+    @media(max-width:390px){
+      .panel{padding:56px 18px 50px}
+      .tiles{gap:8px}
+      .tile{min-height:110px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Áudio de fundo (salve como musica.mp3 na mesma pasta do index.html) -->
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicBtn" onclick="toggleBgMusic()">♪ Pausar música</button>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="50%" stop-color="#cfc7d4"/>
+        <stop offset="100%" stop-color="#7c7082"/>
+      </linearGradient>
+      <radialGradient id="roseGrad" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#ff9eb8"/>
+        <stop offset="55%" stop-color="#d62d62"/>
+        <stop offset="100%" stop-color="#690b28"/>
+      </radialGradient>
+      <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff6f8"/>
+        <stop offset="45%" stop-color="#ff99b6" stop-opacity=".75"/>
+        <stop offset="100%" stop-color="#ff4d82" stop-opacity="0"/>
+      </radialGradient>
+
+      <g id="silverCrest">
+        <path d="M105,6 C98,16 86,16 78,10 C68,3 54,10 48,20 C62,19 72,24 84,22 C93,20 100,15 105,26 C110,15 117,20 126,22 C138,24 148,19 162,20 C156,10 142,3 132,10 C124,16 112,16 105,6 Z" fill="url(#silverGrad)" stroke="#5e5363" stroke-width="1"/>
+        <circle cx="105" cy="15" r="4" fill="#d62d62" stroke="#fff" stroke-width="1"/>
+        <circle cx="42" cy="20" r="2.5" fill="#fff"/>
+        <circle cx="168" cy="20" r="2.5" fill="#fff"/>
+      </g>
+
+      <g id="gardenLantern">
+        <line x1="17" y1="0" x2="17" y2="10" stroke="#7c7082" stroke-width="1.5"/>
+        <polygon points="10,13 24,13 21,9 13,9" fill="#5e1029"/>
+        <rect x="11" y="13" width="12" height="18" rx="2" fill="#ffe6ec" stroke="#6b102d" stroke-width="1.5"/>
+        <circle cx="17" cy="22" r="8" fill="url(#glowGrad)"/>
+        <polygon points="11,31 23,31 20,35 14,35" fill="#5e1029"/>
+      </g>
+
+      <g id="floralCorner">
+        <circle cx="34" cy="34" r="32" fill="url(#glowGrad)"/>
+        <ellipse cx="58" cy="22" rx="12" ry="6" transform="rotate(-20 58 22)" fill="#4d0a20"/>
+        <ellipse cx="22" cy="58" rx="12" ry="6" transform="rotate(-70 22 58)" fill="#4d0a20"/>
+        <circle cx="32" cy="32" r="18" fill="url(#roseGrad)"/>
+        <path d="M24,30 C27,22 38,22 40,30 C41,37 32,41 26,36 C22,33 25,27 31,27 C35,27 36,32 32,33" fill="none" stroke="#ffd1dc" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="62" cy="18" r="9" fill="#f05684"/>
+        <circle cx="62" cy="18" r="3" fill="#fff0f4"/>
+        <circle cx="18" cy="64" r="9" fill="#f05684"/>
+        <circle cx="18" cy="64" r="3" fill="#fff0f4"/>
+        <g transform="translate(50,42) rotate(-25)">
+          <ellipse cx="-7" cy="-4" rx="8" ry="5" fill="#ffc2d4" stroke="#b81d4e" stroke-width="1"/>
+          <ellipse cx="7" cy="-4" rx="8" ry="5" fill="#ffc2d4" stroke="#b81d4e" stroke-width="1"/>
+          <ellipse cx="-6" cy="4" rx="6" ry="4" fill="#ff8fb0" stroke="#b81d4e" stroke-width="1"/>
+          <ellipse cx="6" cy="4" rx="6" ry="4" fill="#ff8fb0" stroke="#b81d4e" stroke-width="1"/>
+          <rect x="-1" y="-6" width="2" height="13" rx="1" fill="#5e0d28"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Tela 1: Capa -->
+  <section class="screen active" id="s1">
+    <div class="panel">
+      <svg class="crest-top" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="crest-bot" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="lantern left" viewBox="0 0 34 54"><use href="#gardenLantern"/></svg>
+      <svg class="lantern right" viewBox="0 0 34 54"><use href="#gardenLantern"/></svg>
+      <svg class="corner-art c-tl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-tr" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-bl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-br" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+
+      <div class="smallcaps">Um convite especial</div>
+      <h1 class="script">Marina</h1>
+      <div class="subtitle">15 anos</div>
+
+      <div class="heart-divider">
+        <span class="dots">••</span><span class="line"></span>
+        <span class="heart">♡</span>
+        <span class="line r"></span><span class="dots">••</span>
+      </div>
+
+      <p class="footer-note">Uma noite mágica para celebrar sonhos, histórias e novos começos.</p>
+      <button class="btn" onclick="openInvite()">Toque para abrir</button>
+      <div class="hint">✦ Será uma alegria ter você comigo ✦</div>
+    </div>
+  </section>
+
+  <!-- Tela 2: Data e hora -->
+  <section class="screen" id="s2">
+    <div class="panel">
+      <button class="back" onclick="go(1)">← Voltar</button>
+      <svg class="crest-top" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="crest-bot" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="corner-art c-tl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-tr" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-bl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-br" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+
+      <h1 class="script">Marina</h1>
+      <div class="subtitle">Será uma alegria ter sua presença para comemorar os meus 15 anos!</div>
+
+      <div class="heart-divider">
+        <span class="dots">••</span><span class="line"></span>
+        <span class="heart">♡</span>
+        <span class="line r"></span><span class="dots">••</span>
+      </div>
+
+      <div class="smallcaps">Sexta-feira</div>
+      <div class="date">12 de março de 2027</div>
+      <div class="time">ÀS 21 HORAS</div>
+      <p class="footer-note">Prepare o coração para uma noite inesquecível!</p>
+      <button class="btn" onclick="goVideo()">Assistir ao vídeo</button>
+    </div>
+  </section>
+
+  <!-- Tela 3: Vídeo (link para media/marina.mp4) -->
+  <section class="screen" id="s3">
+    <button class="back" onclick="stopVideo();go(2)">← Voltar</button>
+    <div class="video-wrap">
+      <video id="marinaVideo" playsinline preload="metadata">
+        <source src="media/marina.mp4" type="video/mp4">
+        Seu navegador não conseguiu carregar o vídeo.
+      </video>
+      <div class="video-actions">
+        <button class="btn light" onclick="toggleSound()" id="soundBtn">Ativar som</button>
+        <button class="btn" onclick="stopVideo();go(4)">Pular vídeo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tela 4: Contagem regressiva e Casa Bertolazzi -->
+  <section class="screen" id="s4">
+    <div class="panel">
+      <button class="back" onclick="go(2)">← Voltar</button>
+      <svg class="crest-top" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="crest-bot" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="lantern left" viewBox="0 0 34 54"><use href="#gardenLantern"/></svg>
+      <svg class="lantern right" viewBox="0 0 34 54"><use href="#gardenLantern"/></svg>
+      <svg class="corner-art c-tl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-tr" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+
+      <div class="smallcaps">Estamos contando os dias</div>
+      <h2 class="script" style="font-size:clamp(48px,12vw,72px)">Está chegando!</h2>
+      <div class="countdown" id="countdown"></div>
+
+      <div class="heart-divider">
+        <span class="dots">••</span><span class="line"></span>
+        <span class="heart">♡</span>
+        <span class="line r"></span><span class="dots">••</span>
+      </div>
+
+      <div class="subtitle">Casa Bertolazzi — Cantareira</div>
+      <div class="address">Av. Nova Cantareira, 4635<br>São Paulo — SP<br>CEP 02341-002</div>
+      <button class="btn" onclick="go(5)">Ver opções do convite</button>
+    </div>
+  </section>
+
+  <!-- Tela 5: Menu interativo -->
+  <section class="screen" id="s5">
+    <div class="panel">
+      <button class="back" onclick="go(4)">← Voltar</button>
+      <svg class="crest-top" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="crest-bot" viewBox="0 0 210 34"><use href="#silverCrest"/></svg>
+      <svg class="corner-art c-tl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-tr" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-bl" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+      <svg class="corner-art c-br" viewBox="0 0 130 130"><use href="#floralCorner"/></svg>
+
+      <h1 class="script" style="font-size:clamp(48px,12vw,72px)">Espero você!</h1>
+      <div class="smallcaps">Toque para interagir</div>
+
+      <div class="tiles">
+        <button class="tile" onclick="rsvp()">
+          <span class="ico-badge">♡</span>
+          <span>Confirmar presença</span>
+        </button>
+        <button class="tile" onclick="mapLink()">
+          <span class="ico-badge">⌖</span>
+          <span>Local da festa</span>
+        </button>
+        <button class="tile" onclick="openManual()">
+          <span class="ico-badge">❀</span>
+          <span>Manual do convidado</span>
+        </button>
+        <button class="tile" onclick="openGifts()">
+          <span class="ico-badge">✦</span>
+          <span>Sugestões de presentes</span>
+        </button>
+      </div>
+
+      <div class="heart-divider">
+        <span class="dots">••</span><span class="line"></span>
+        <span class="heart">♡</span>
+        <span class="line r"></span><span class="dots">••</span>
+      </div>
+
+      <p class="footer-note">Sua presença tornará esse dia ainda mais especial. Espero você para celebrar comigo!</p>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll('.screen')];
+    const video = document.getElementById('marinaVideo');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    let musicStarted = false;
+
+    function go(n){
+      screens.forEach((s,i)=>s.classList.toggle('active',i===n-1));
+      window.scrollTo(0,0);
+    }
+
+    function openInvite(){
+      go(2);
+      if(!musicStarted){
+        bgMusic.play().then(()=>{
+          musicStarted = true;
+          musicBtn.classList.add('visible');
+          musicBtn.textContent = '♪ Pausar música';
+        }).catch(()=>{
+          musicBtn.classList.add('visible');
+          musicBtn.textContent = '♪ Tocar música';
+        });
+      }
+    }
+
+    function toggleBgMusic(){
+      if(bgMusic.paused){
+        bgMusic.play().then(()=>{
+          musicStarted = true;
+          musicBtn.textContent = '♪ Pausar música';
+        }).catch(()=>{});
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '♪ Tocar música';
+      }
+    }
+
+    function goVideo(){
+      if(!bgMusic.paused){
+        bgMusic.pause();
+        musicBtn.textContent = '♪ Tocar música';
+      }
+      go(3);
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().then(()=>{
+        document.getElementById('soundBtn').textContent = 'Desativar som';
+      }).catch(()=>{
+        video.muted = true;
+        document.getElementById('soundBtn').textContent = 'Ativar som';
+      });
+    }
+
+    function stopVideo(){ video.pause(); }
+
+    function toggleSound(){
+      video.muted = !video.muted;
+      document.getElementById('soundBtn').textContent = video.muted ? 'Ativar som' : 'Desativar som';
+    }
+
+    video.addEventListener('ended',()=>go(4));
+
+    const target = new Date('2027-03-12T21:00:00-03:00').getTime();
+    function tick(){
+      let d = Math.max(0, target - Date.now());
+      let v = [
+        Math.floor(d / 86400000),
+        Math.floor(d / 3600000) % 24,
+        Math.floor(d / 60000) % 60,
+        Math.floor(d / 1000) % 60
+      ];
+      let l = ['Dias','Horas','Minutos','Segundos'];
+      document.getElementById('countdown').innerHTML = v.map((x,i)=>
+        `<div class="unit"><strong>${String(x).padStart(2,'0')}</strong><span>${l[i]}</span></div>`
+      ).join('');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const addr = 'Casa Bertolazzi, Av. Nova Cantareira, 4635, Cantareira, São Paulo - SP, 02341-002';
+    function mapLink(){
+      window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr), '_blank');
+    }
+
+    function rsvp(){
+      const phone = '5511998613040';
+      const msg = 'Olá! Gostaria de confirmar minha presença nos 15 anos da Marina (12/03/2027, às 21h, na Casa Bertolazzi).';
+      window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function openModal(html){
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal(){
+      modalBackdrop.classList.remove('open');
+    }
+
+    function backdropClose(e){
+      if(e.target === modalBackdrop) closeModal();
+    }
+
+    function openManual(){
+      openModal(`
+        <h3>Manual do convidado</h3>
+        <div class="heart-divider" style="color:#8f163d;text-shadow:none">
+          <span class="line" style="background:#8f163d"></span>
+          <span class="heart">♡</span>
+          <span class="line r" style="background:#8f163d"></span>
+        </div>
+        <div class="rule-item"><strong>Traje:</strong> Será <strong>traje social</strong>.</div>
+        <div class="rule-item"><strong>Cores reservadas:</strong> Os tons de <strong>rosa, pink e preto</strong> estão reservados para a debutante — não use.</div>
+        <div class="rule-item"><strong>Bebidas:</strong> Não serão servidas bebidas alcoólicas para menores de idade.</div>
+        <div class="rule-item"><strong>Presença:</strong> Não esqueça de confirmar sua presença.</div>
+        <p style="text-align:center;font-size:17px;margin-top:16px"><strong>Seja pontual.</strong></p>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Fechar</button>
+        </div>
+      `);
+    }
+
+    function openGifts(){
+      openModal(`
+        <h3>Sugestões de presentes</h3>
+        <div class="heart-divider" style="color:#8f163d;text-shadow:none">
+          <span class="line" style="background:#8f163d"></span>
+          <span class="heart">♡</span>
+          <span class="line r" style="background:#8f163d"></span>
+        </div>
+        <div class="rule-item">• <strong>Calçados:</strong> número 36</div>
+        <div class="rule-item">• <strong>Roupas:</strong> tamanho PP</div>
+        <div class="rule-item">• <strong>Maquiagens</strong></div>
+        <div class="rule-item">• <strong>Perfumes</strong></div>
+        <div class="pix-box">
+          <span>Ou mande PIX para:</span>
+          <span class="pix-key">52186917807</span>
+          <button class="btn light" type="button" onclick="copyPix()">Copiar chave PIX</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeModal()">Fechar</button>
+        </div>
+      `);
+    }
+
+    function copyPix(){
+      const pix = '52186917807';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(pix).then(()=>alert('Chave PIX 52186917807 copiada!')).catch(()=>prompt('Copie a chave PIX:', pix));
+      } else {
+        prompt('Copie a chave PIX:', pix);
+      }
+    }
+  </script>
+</body>
+</html>
